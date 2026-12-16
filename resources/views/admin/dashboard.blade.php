@@ -217,6 +217,11 @@
             Data Sertifikat
         </a>
 
+        <!-- MENU BARU DATA PENGGUNA -->
+        <a href="{{ route('users.index') }}">
+            Data Pengguna
+        </a>
+
         <p>Verifikasi dan Laporan</p>
 
         <a href="{{ route('sertifikat.index') }}">

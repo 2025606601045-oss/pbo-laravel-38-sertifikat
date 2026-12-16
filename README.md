@@ -8,7 +8,7 @@ UMPRI CERTIFICATE merupakan aplikasi berbasis web yang dirancang untuk membantu 
 
 Aplikasi ini dibangun menggunakan framework Laravel dengan menerapkan konsep Object-Oriented Programming (OOP) dalam proses bisnis penerbitan dan verifikasi sertifikat.
 
-Sistem ini membantu administrator mengelola data peserta, kegiatan, sertifikat, QR Code, serta laporan sertifikat secara digital.
+Sistem ini membantu administrator mengelola data peserta, kegiatan, sertifikat, QR Code, riwayat verifikasi, serta laporan sertifikat secara digital.
 
 ## 2. Identitas Mahasiswa
 
@@ -38,14 +38,16 @@ Sistem ini membantu administrator mengelola data peserta, kegiatan, sertifikat, 
 4. Pengelolaan data peserta.
 5. Pengelolaan data kegiatan.
 6. Pengelolaan data sertifikat.
-7. Penerbitan sertifikat secara digital.
-8. Pembuatan nomor sertifikat unik.
-9. Pembuatan QR Code sertifikat.
-10. Verifikasi keaslian sertifikat.
-11. Pemeriksaan status sertifikat aktif dan tidak aktif.
-12. Pencetakan sertifikat.
-13. Pencarian data sertifikat.
-14. Laporan sertifikat.
+7. Pengelolaan data pengguna.
+8. Penerbitan sertifikat secara digital.
+9. Pembuatan nomor sertifikat unik.
+10. Pembuatan QR Code sertifikat.
+11. Verifikasi keaslian sertifikat.
+12. Pemeriksaan status sertifikat aktif dan tidak aktif.
+13. Pencatatan riwayat verifikasi sertifikat.
+14. Pencetakan sertifikat.
+15. Pencarian data sertifikat.
+16. Laporan sertifikat.
 
 ## 5. Penerapan 14 Konsep PBO
 
@@ -80,10 +82,16 @@ Diterapkan melalui:
 - Trait GeneratesCertificateNumber untuk menghasilkan nomor sertifikat unik.
 
 ### 10. Exception Handling
-Diterapkan melalui try-catch, InvalidArgumentException, dan InvalidCertificateException untuk menangani kesalahan dalam proses verifikasi sertifikat.
+Diterapkan melalui try-catch, InvalidArgumentException, dan InvalidCertificateException untuk menangani kesalahan dalam proses penerbitan dan verifikasi sertifikat.
 
 ### 11. Object dan Database Relationship
-Diterapkan melalui relasi Eloquent antara model Sertifikat, Peserta, dan Kegiatan.
+Diterapkan melalui relasi Eloquent antara model:
+- Sertifikat belongsTo Peserta.
+- Sertifikat belongsTo Kegiatan.
+- Peserta hasMany Sertifikat.
+- Kegiatan hasMany Sertifikat.
+- Sertifikat hasMany VerifikasiLog.
+- VerifikasiLog belongsTo Sertifikat.
 
 ### 12. MVC dan Service Layer
 Diterapkan melalui pemisahan Model, View, Controller, Repository, dan Service agar struktur aplikasi lebih terorganisasi.
@@ -99,15 +107,14 @@ Beberapa pola desain yang diterapkan dalam aplikasi:
 ### 14. Testing dan Publication
 Diterapkan melalui pengujian otomatis menggunakan PHPUnit/Pest serta publikasi source code melalui GitHub.
 
-Pengujian fitur verifikasi mencakup:
+Pengujian fitur mencakup:
 - Halaman utama dapat dibuka.
 - Nomor sertifikat tidak valid.
 - Sertifikat aktif dinyatakan valid.
 - Sertifikat tidak aktif.
-
-Hasil pengujian terakhir:
-
-**6 Tests Passed, 11 Assertions Passed.**
+- Admin dapat mengelola pengguna.
+- Admin tidak dapat menghapus akun sendiri.
+- Admin terakhir tidak dapat dihapus.
 
 ## 6. Struktur Project
 
@@ -183,13 +190,19 @@ php artisan key:generate
 php artisan migrate
 ```
 
-8. Jalankan aplikasi:
+8. Buat symbolic link storage:
+
+```bash
+php artisan storage:link
+```
+
+9. Jalankan aplikasi:
 
 ```bash
 php artisan serve
 ```
 
-9. Buka aplikasi melalui browser:
+10. Buka aplikasi melalui browser:
 
 ```text
 http://127.0.0.1:8000
@@ -205,11 +218,25 @@ php artisan test
 
 Hasil pengujian terakhir:
 
-- 6 Tests Passed.
-- 11 Assertions Passed.
+- 12 Tests Passed.
+- 28 Assertions Passed.
 - 0 Tests Failed.
 
-## 9. Screenshot Aplikasi
+Durasi pengujian terakhir: 1.17 detik.
+
+## 9. Database Aplikasi
+
+Aplikasi menggunakan lima tabel utama:
+
+1. `users`
+2. `pesertas`
+3. `kegiatans`
+4. `sertifikats`
+5. `verifikasi_logs`
+
+Tabel `verifikasi_logs` digunakan untuk menyimpan riwayat pemeriksaan sertifikat, termasuk nomor sertifikat, status verifikasi, keterangan, dan waktu pemeriksaan.
+
+## 10. Screenshot Aplikasi
 
 ### 1. Dashboard Admin
 
@@ -235,15 +262,24 @@ Hasil pengujian terakhir:
 
 ![Laporan Sertifikat](public/screenshots/laporan.png)
 
-## 10. Video Demonstrasi
+## 11. Video Demonstrasi
 
-Video demonstrasi aplikasi akan berisi penjelasan fitur, penerapan konsep PBO, struktur kode program, serta pengujian aplikasi.
+Video demonstrasi aplikasi akan berisi:
+- Penjelasan aplikasi UMPRI CERTIFICATE.
+- Demonstrasi login Admin dan Peserta.
+- Demonstrasi pengelolaan data.
+- Proses penerbitan sertifikat.
+- Proses verifikasi menggunakan QR Code.
+- Demonstrasi riwayat verifikasi.
+- Penjelasan penerapan 14 konsep PBO.
+- Penjelasan struktur kode program.
+- Pengujian aplikasi.
 
 Link YouTube:
 
 **[Tambahkan link YouTube setelah video selesai diunggah]**
 
-## 11. Repository GitHub
+## 12. Repository GitHub
 
 Source code aplikasi UMPRI CERTIFICATE dapat diakses melalui:
 

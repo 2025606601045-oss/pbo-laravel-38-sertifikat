@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Sertifikat extends Model
 {
@@ -30,5 +31,10 @@ class Sertifikat extends Model
     {
         return $this->belongsTo(Kegiatan::class);
     }
-}
 
+    // Relasi sertifikat dengan riwayat verifikasi
+    public function verifikasiLogs(): HasMany
+    {
+        return $this->hasMany(VerifikasiLog::class, 'sertifikat_id');
+    }
+}

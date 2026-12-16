@@ -1,11 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\SertifikatController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Auth\LoginController;
+
 use App\Models\Peserta;
 use App\Models\Kegiatan;
 use App\Models\Sertifikat;
@@ -30,16 +33,9 @@ Route::post('/logout', [LoginController::class, 'logout'])
 // Dashboard Admin dengan Statistik Otomatis
 Route::get('/admin/dashboard', function () {
 
-    // Menghitung total peserta
     $totalPeserta = Peserta::count();
-
-    // Menghitung total kegiatan
     $totalKegiatan = Kegiatan::count();
-
-    // Menghitung total sertifikat
     $totalSertifikat = Sertifikat::count();
-
-    // Menghitung sertifikat aktif
     $sertifikatAktif = Sertifikat::where('status', 'Aktif')->count();
 
     return view('admin.dashboard', compact(
@@ -120,6 +116,13 @@ Route::resource('admin/sertifikat', SertifikatController::class)
         'destroy'
     ])
     ->names('sertifikat')
+    ->middleware(['auth', 'role:admin']);
+
+// Route Data Pengguna (CRUD keempat)
+Route::resource('admin/users', UserController::class)
+    ->parameters(['users' => 'user'])
+    ->except(['show'])
+    ->names('users')
     ->middleware(['auth', 'role:admin']);
 
 // Route Verifikasi Sertifikat melalui QR Code

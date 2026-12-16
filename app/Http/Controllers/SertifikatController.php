@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Sertifikat;
 use App\Models\Peserta;
 use App\Models\Kegiatan;
+use App\Models\VerifikasiLog;
 
 use App\Contracts\SertifikatRepositoryInterface;
 
@@ -173,8 +174,7 @@ class SertifikatController extends Controller
             ->with('success', 'Sertifikat berhasil dihapus!');
     }
 
-    // Memverifikasi sertifikat menggunakan Repository,
-    // Service, dan Custom Exception
+    // Memverifikasi sertifikat dan mencatat riwayat pemeriksaan
     public function verifikasi(
         $nomor,
         CertificateVerifier $verifier,
@@ -184,9 +184,25 @@ class SertifikatController extends Controller
 
         try {
             $isValid = $verifier->verify($nomor);
+
+            $statusVerifikasi = 'valid';
+            $keterangan = 'Sertifikat berhasil diverifikasi dan dinyatakan valid.';
+
         } catch (\App\Exceptions\InvalidCertificateException $exception) {
             $isValid = false;
+
+            $statusVerifikasi = 'tidak_valid';
+            $keterangan = $exception->getMessage();
         }
+
+        // Menyimpan riwayat verifikasi ke database
+        VerifikasiLog::create([
+            'sertifikat_id' => $sertifikat?->id,
+            'nomor_sertifikat' => $nomor,
+            'status_verifikasi' => $statusVerifikasi,
+            'keterangan' => $keterangan,
+            'waktu_verifikasi' => now(),
+        ]);
 
         return view('verifikasi', compact(
             'sertifikat',

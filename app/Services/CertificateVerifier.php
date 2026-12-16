@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Contracts\VerifiableInterface;
 use App\Models\Sertifikat;
 use App\ValueObjects\CertificateNumber;
-use InvalidArgumentException;
+use App\Exceptions\InvalidCertificateException;
 
 class CertificateVerifier implements VerifiableInterface
 {
@@ -22,17 +22,27 @@ class CertificateVerifier implements VerifiableInterface
             $nomor = $certificateNumber->getValue();
 
             // Memeriksa data sertifikat di database
-            return Sertifikat::where(
+            $sertifikat = Sertifikat::where(
                 'nomor_sertifikat',
                 $nomor
             )
                 ->where('status', 'Aktif')
                 ->exists();
 
-        } catch (InvalidArgumentException $exception) {
+            // Jika sertifikat tidak ditemukan atau tidak aktif
+            if (!$sertifikat) {
+                throw new InvalidCertificateException(
+                    'Sertifikat tidak ditemukan atau sudah tidak aktif.'
+                );
+            }
 
-            // Nomor tidak valid dianggap tidak ditemukan
-            return false;
+            return true;
+
+        } catch (\InvalidArgumentException $exception) {
+
+            throw new InvalidCertificateException(
+                'Format nomor sertifikat tidak valid.'
+            );
         }
     }
 }

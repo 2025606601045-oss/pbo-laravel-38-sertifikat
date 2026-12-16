@@ -12,6 +12,12 @@ final class CertificateNumber
     // Constructor
     public function __construct(string $value)
     {
+        $this->setValue($value);
+    }
+
+    // Setter untuk mengubah nomor sertifikat
+    public function setValue(string $value): void
+    {
         $value = trim($value);
 
         if ($value === '') {

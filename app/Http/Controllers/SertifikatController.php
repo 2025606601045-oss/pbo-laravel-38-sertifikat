@@ -173,7 +173,8 @@ class SertifikatController extends Controller
             ->with('success', 'Sertifikat berhasil dihapus!');
     }
 
-    // Memverifikasi sertifikat menggunakan Repository dan Service
+    // Memverifikasi sertifikat menggunakan Repository,
+    // Service, dan Custom Exception
     public function verifikasi(
         $nomor,
         CertificateVerifier $verifier,
@@ -181,14 +182,11 @@ class SertifikatController extends Controller
     ) {
         $sertifikat = $repository->findByNumber($nomor);
 
-        if (!$sertifikat) {
-            return view('verifikasi', [
-                'sertifikat' => null,
-                'isValid' => false
-            ]);
+        try {
+            $isValid = $verifier->verify($nomor);
+        } catch (\App\Exceptions\InvalidCertificateException $exception) {
+            $isValid = false;
         }
-
-        $isValid = $verifier->verify($nomor);
 
         return view('verifikasi', compact(
             'sertifikat',

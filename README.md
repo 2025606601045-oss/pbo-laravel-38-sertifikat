@@ -12,11 +12,13 @@ Sistem ini membantu administrator mengelola data peserta, kegiatan, sertifikat, 
 
 ## 2. Identitas Mahasiswa
 
-- Nama: **[Isi nama lengkap]**
-- NPM: **2025606601045**
-- Kelas: **PBO - A**
-- Program Studi: **Sistem Informasi**
-- Repository GitHub: https://github.com/2025606601045-oss/pbo-laravel-38-sertifikat
+- 2. Identitas Mahasiswa
+
+Nama: Fadhil Husein
+NPM: 2025606601045
+Kelas: PBO - A
+Program Studi: Sistem dan Teknologi Informasi
+Repository GitHub: https://github.com/2025606601045-oss/pbo-laravel-38-sertifikat
 
 ## 3. Teknologi yang Digunakan
 
